@@ -2,6 +2,8 @@ using UnityEngine;
 using Zenject;
 using Game.Core.Events;
 using Game.Core.Feature;
+using Game.Core.World;
+using Game.Services.World;
 
 namespace Game.Core.Installers
 {
@@ -10,6 +12,9 @@ namespace Game.Core.Installers
     /// </summary>
     public sealed class CoreSceneInstaller : MonoInstaller
     {
+        [Header("World Bounds")]
+        [SerializeField] private WorldBoundsAuthoring _worldBoundsAuthoring;
+
         [Header("Demo / Presentation")]
         [SerializeField] private MonoBehaviour[] _sceneServices;
 
@@ -19,6 +24,16 @@ namespace Game.Core.Installers
             Container.BindInterfacesAndSelfTo<GameBootstrapper>()
                 .AsSingle()
                 .NonLazy();
+
+            if (_worldBoundsAuthoring != null)
+            {
+                var boundsData = _worldBoundsAuthoring.CreateData();
+                Container.BindInstance(boundsData)
+                    .AsSingle();
+
+                Container.BindInterfacesAndSelfTo<WorldBoundsService>()
+                    .AsSingle();
+            }
 
             //in-scene services
             if (_sceneServices == null) return;
@@ -30,6 +45,12 @@ namespace Game.Core.Installers
                 Container.BindInterfacesAndSelfTo(service.GetType())
                     .FromInstance(service)
                     .AsSingle();
+            }
+
+            foreach (var service in _sceneServices)
+            {
+                if (service == null) continue;
+                Container.Inject(service);
             }
         }
     }
