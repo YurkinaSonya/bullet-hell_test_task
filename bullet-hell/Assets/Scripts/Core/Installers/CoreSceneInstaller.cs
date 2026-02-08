@@ -25,15 +25,15 @@ namespace Game.Core.Installers
                 .AsSingle()
                 .NonLazy();
 
-            if (_worldBoundsAuthoring != null)
-            {
-                var boundsData = _worldBoundsAuthoring.CreateData();
-                Container.BindInstance(boundsData)
-                    .AsSingle();
+            if (_worldBoundsAuthoring == null)
+                throw new System.InvalidOperationException("World bounds are required. Assign WorldBoundsAuthoring in CoreSceneInstaller.");
 
-                Container.BindInterfacesAndSelfTo<WorldBoundsService>()
-                    .AsSingle();
-            }
+            var boundsData = _worldBoundsAuthoring.CreateData();
+            Container.BindInstance(boundsData)
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<WorldBoundsService>()
+                .AsSingle();
 
             //in-scene services
             if (_sceneServices == null) return;

@@ -27,7 +27,7 @@ namespace Game.Core.World
 
         public bool Enabled => _enabled;
 
-        [InjectOptional]
+        [Inject]
         private void Construct(ICameraTargetProvider targetProvider)
         {
             _targetProvider = targetProvider;

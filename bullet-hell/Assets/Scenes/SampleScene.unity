@@ -449,8 +449,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2000000011}
-  - component: {fileID: 2000000012}
   - component: {fileID: 2000000013}
+  - component: {fileID: 2000000012}
+  - component: {fileID: 2000000014}
   m_Layer: 0
   m_Name: DummyTarget
   m_TagString: Untagged
@@ -474,20 +475,6 @@ Transform:
   - {fileID: 2000000021}
   m_Father: {fileID: 709513457}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1e663defe7943c2ba9f9241e669562e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _moveSpeed: 5
-  _planeY: 0
 --- !u!114 &2000000013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,6 +488,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _target: {fileID: 0}
+--- !u!114 &2000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd6e0e73caf4afa87ce4a3b240267bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _planeY: 0
+--- !u!114 &2000000014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2226e03a20954a65b5988ae39ee7be40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveSpeed: 5
+  _moverSource: {fileID: 0}
 --- !u!1 &2000000020
 GameObject:
   m_ObjectHideFlags: 0
