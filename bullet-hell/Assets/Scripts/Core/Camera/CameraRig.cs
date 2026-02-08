@@ -7,7 +7,7 @@ namespace Game.Core.Camera
     /// <summary>
     /// Camera rig that follows a target on the XZ plane with fixed pitch.
     /// </summary>
-    public sealed class CameraRig : MonoBehaviour
+    public sealed class CameraRig : MonoBehaviour, ILateTickable
     {
         [Header("Follow")]
         [SerializeField] private Vector3 _targetOffset = Vector3.zero;
@@ -18,7 +18,6 @@ namespace Game.Core.Camera
         [SerializeField] private float _pitch = 60f;
         [SerializeField] private float _yaw = 0f;
 
-        private Transform _self;
         private Vector3 _velocity;
         private ICameraTargetProvider _targetProvider;
 
@@ -28,12 +27,7 @@ namespace Game.Core.Camera
             _targetProvider = targetProvider;
         }
 
-        private void Awake()
-        {
-            _self = transform;
-        }
-
-        private void LateUpdate()
+        public void LateTick()
         {
             if (_targetProvider == null || _targetProvider.Target == null) return;
 
@@ -43,14 +37,14 @@ namespace Game.Core.Camera
 
             if (_smoothTime <= 0f)
             {
-                _self.position = desiredPosition;
+                transform.position = desiredPosition;
             }
             else
             {
-                _self.position = Vector3.SmoothDamp(_self.position, desiredPosition, ref _velocity, _smoothTime);
+                transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _velocity, _smoothTime);
             }
 
-            _self.rotation = rotation;
+            transform.rotation = rotation;
         }
     }
 }

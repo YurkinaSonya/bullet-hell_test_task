@@ -11,11 +11,6 @@ namespace Game.Core.Camera
 
         private bool _cameraCached;
 
-        private void Awake()
-        {
-            TryCacheCamera();
-        }
-
         private void LateUpdate()
         {
             if (!_cameraCached)

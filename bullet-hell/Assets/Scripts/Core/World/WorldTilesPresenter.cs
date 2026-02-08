@@ -1,3 +1,7 @@
+using System;
+using Game.Core;
+using Game.Core.Events;
+using Game.Core.Feature;
 using Game.Services.Camera;
 using Game.Services.World;
 using UnityEngine;
@@ -8,7 +12,7 @@ namespace Game.Core.World
     /// <summary>
     /// Optional visual tiling system that repositions quads around a target.
     /// </summary>
-    public sealed class WorldTilesPresenter : MonoBehaviour, IWorldTilesPresenter
+    public sealed class WorldTilesPresenter : MonoBehaviour, IWorldTilesPresenter, IGameFeatureInitializable, IDisposable
     {
         [SerializeField] private bool _enabled;
         [SerializeField] private int _gridSize = 3;
@@ -24,57 +28,42 @@ namespace Game.Core.World
         private int _currentTileX;
         private int _currentTileZ;
         private ICameraTargetProvider _targetProvider;
+        private IEventAggregator _eventAggregator;
+        private bool _subscribed;
 
         public bool Enabled => _enabled;
 
         [Inject]
-        private void Construct(ICameraTargetProvider targetProvider)
+        private void Construct(ICameraTargetProvider targetProvider, IEventAggregator eventAggregator)
         {
             _targetProvider = targetProvider;
+            _eventAggregator = eventAggregator;
         }
 
-        private void Awake()
+        public void Initialize()
         {
+            if (!_enabled)
+                return;
+
             if (_tileRoot == null)
                 _tileRoot = transform;
-        }
-
-        private void Start()
-        {
-            if (!_enabled)
-                return;
 
             _target = ResolveTarget();
-            if (_target == null)
-                return;
-
             NormalizeSettings();
             BuildTiles();
-            SetCurrentTileFromTarget();
+            if (_target != null)
+                SetCurrentTileFromTarget();
             UpdateTiles();
+            Subscribe();
         }
 
-        private void LateUpdate()
+        public void Dispose()
         {
-            if (!_enabled)
+            if (!_subscribed || _eventAggregator == null)
                 return;
 
-            if (_target == null)
-            {
-                _target = ResolveTarget();
-                if (_target == null)
-                    return;
-            }
-
-            var tileX = Mathf.FloorToInt(_target.position.x / _tileSize);
-            var tileZ = Mathf.FloorToInt(_target.position.z / _tileSize);
-
-            if (tileX == _currentTileX && tileZ == _currentTileZ)
-                return;
-
-            _currentTileX = tileX;
-            _currentTileZ = tileZ;
-            UpdateTiles();
+            _eventAggregator.Unsubscribe<EventsProvider.WorldPlaneMovedEvent>(OnWorldPlaneMoved);
+            _subscribed = false;
         }
 
         private Transform ResolveTarget()
@@ -86,6 +75,43 @@ namespace Game.Core.World
                 return _targetProvider.Target;
 
             return null;
+        }
+
+        private void Subscribe()
+        {
+            if (_eventAggregator == null || _subscribed)
+                return;
+
+            _eventAggregator.Subscribe<EventsProvider.WorldPlaneMovedEvent>(OnWorldPlaneMoved);
+            _subscribed = true;
+        }
+
+        private void OnWorldPlaneMoved(EventsProvider.WorldPlaneMovedEvent evt)
+        {
+            if (!_enabled || evt == null)
+                return;
+
+            if (_tiles == null || _tiles.Length == 0)
+                return;
+
+            if (_target == null)
+                _target = ResolveTarget();
+
+            if (_target == null)
+                _target = evt.Target;
+
+            if (_target == null || evt.Target != _target)
+                return;
+
+            var tileX = Mathf.FloorToInt(evt.Position.x / _tileSize);
+            var tileZ = Mathf.FloorToInt(evt.Position.z / _tileSize);
+
+            if (tileX == _currentTileX && tileZ == _currentTileZ)
+                return;
+
+            _currentTileX = tileX;
+            _currentTileZ = tileZ;
+            UpdateTiles();
         }
 
         private void NormalizeSettings()

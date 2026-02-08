@@ -1,4 +1,5 @@
 using Game.Domain.World;
+using UnityEngine;
 
 namespace Game.Core.Events
 {
@@ -39,6 +40,18 @@ namespace Game.Core.Events
             public WorldInitializedEvent(WorldBoundsData bounds)
             {
                 Bounds = bounds;
+            }
+        }
+
+        public class WorldPlaneMovedEvent
+        {
+            public readonly Transform Target;
+            public readonly Vector3 Position;
+
+            public WorldPlaneMovedEvent(Transform target, Vector3 position)
+            {
+                Target = target;
+                Position = position;
             }
         }
     }
