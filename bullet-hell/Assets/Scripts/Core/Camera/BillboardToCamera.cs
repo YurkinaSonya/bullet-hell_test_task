@@ -26,6 +26,7 @@ namespace Game.Core.Camera
                 return;
 
             transform.rotation = Quaternion.LookRotation(toCamera, Vector3.up);
+            transform.Rotate (0f, 180f, 0f); 
         }
 
         private void TryCacheCamera()
