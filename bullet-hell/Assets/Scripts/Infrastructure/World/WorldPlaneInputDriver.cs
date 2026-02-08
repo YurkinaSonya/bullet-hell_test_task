@@ -1,7 +1,6 @@
 using Game.Core.Feature;
 using Game.Services.World;
 using UnityEngine;
-using Zenject;
 
 namespace Game.Infrastructure.World
 {

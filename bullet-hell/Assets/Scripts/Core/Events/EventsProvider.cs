@@ -54,5 +54,19 @@ namespace Game.Core.Events
                 Position = position;
             }
         }
+
+        public class CameraMovedEvent
+        {
+            public readonly UnityEngine.Camera CameraComponent;
+            public readonly Vector3 Position;
+            public readonly Quaternion Rotation;
+
+            public CameraMovedEvent(UnityEngine.Camera camera, Vector3 position, Quaternion rotation)
+            {
+                CameraComponent = camera;
+                Position = position;
+                Rotation = rotation;
+            }
+        }
     }
 }
