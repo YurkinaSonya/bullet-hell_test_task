@@ -36,22 +36,27 @@ namespace Game.Core.Installers
                 .AsSingle();
 
             //in-scene services
-            if (_sceneServices == null) return;
-
-            foreach (var service in _sceneServices)
+            if (_sceneServices != null)
             {
-                if (service == null) continue;
+                foreach (var service in _sceneServices)
+                {
+                    if (service == null) continue;
 
-                Container.BindInterfacesAndSelfTo(service.GetType())
-                    .FromInstance(service)
-                    .AsSingle();
+                    Container.BindInterfacesAndSelfTo(service.GetType())
+                        .FromInstance(service)
+                        .AsSingle();
+                }
+
+                foreach (var service in _sceneServices)
+                {
+                    if (service == null) continue;
+                    Container.Inject(service);
+                }
             }
 
-            foreach (var service in _sceneServices)
-            {
-                if (service == null) continue;
-                Container.Inject(service);
-            }
+            Container.BindInterfacesAndSelfTo<WorldInitializationPublisher>()
+                .AsSingle()
+                .NonLazy();
         }
     }
 }

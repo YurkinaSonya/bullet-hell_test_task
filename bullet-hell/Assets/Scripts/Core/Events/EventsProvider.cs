@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using UnityEngine;
+using Game.Domain.World;
 
 namespace Game.Core.Events
 {
@@ -30,6 +29,16 @@ namespace Game.Core.Events
             public ChangeBlurEvent(bool isActive)
             {
                 IsActive = isActive;
+            }
+        }
+
+        public class WorldInitializedEvent
+        {
+            public readonly WorldBoundsData Bounds;
+
+            public WorldInitializedEvent(WorldBoundsData bounds)
+            {
+                Bounds = bounds;
             }
         }
     }
